@@ -5,9 +5,10 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --output=/oscar/home/azeanala/logs/thomas_%A_%a.out
 #SBATCH --error=/oscar/home/azeanala/logs/thomas_%A_%a.err
+set -e
 
 BASEDIR=/oscar/data/salhusai/DIPARK
-BIDS=$BASEDIR/bids_export/alhusaini/study-dipark/bids
+BIDS=$BASEDIR/rawdata
 SIF=$BASEDIR/thalamo_project/thomasmerged.sif
 SESSION=ses-01
 
@@ -20,7 +21,7 @@ OUTDIR=$BASEDIR/thalamo_project/subjects/$subjid/thomas
 mkdir -p $OUTDIR
 
 # COPY T1w to THOMAS FOLDER
-cp $T1 $OUTDIR/${subjid}_T1w.nii.gz
+cp -f $T1 $OUTDIR/${subjid}_T1w.nii.gz
 
 # THOMAS demands to be in the directory where the T1w is...
 cd $OUTDIR
