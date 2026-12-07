@@ -1,7 +1,7 @@
 import pandas as pd
 import os
 
-BASEDIR = '/oscar/data/salhusai/DIPARK/procsubj/'
+BASEDIR = '/oscar/data/salhusai/DIPARK/thalamo_project/fs_enigma_732/'
 PROJECTDIR = '/oscar/data/salhusai/DIPARK/'
     
 # Create QC table for all patients
