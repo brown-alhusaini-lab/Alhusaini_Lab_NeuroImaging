@@ -113,3 +113,16 @@ After best approach (thomas_csh_big + T1-space):
 - THOMAS: `thomas_csh_big`
 - Connectome space: T1-space (`4_2_connectome.sh`)
 - Scripts: `1_lausanne.sh` → `2_thomas.sh` → `3_combine_parcellation.sh` → `4_2_connectome.sh` → `5_2_qc_connectome.py` → `6_2_node_strength.py`
+
+
+
+Updated version:
+Thalamic nuclei segmentation. Thalamic nuclei were segmented from each participant's T1-weighted image using THOMAS (Thalamus Optimized Multi Atlas Segmentation), run through the thomasmerged container. Piper et al. (2026) used the HIPS-THOMAS variant (hipsthomas_csh -t1). We instead used the thomas_csh_big variant, which applies a larger crop around the thalamus before multi-atlas registration. We made this choice after pilot testing on one control participant, in which thomas_csh_big yielded approximately twice as many voxels in the anteroventral (AV) nucleus as hipsthomas_csh -t1. Because AV is among the smallest nuclei and was the most prone to zero structural connectivity in our pilot connectomes, a larger and more complete segmentation of small nuclei directly affects whether nucleus-level connectivity can be estimated. The larger crop was also chosen with the Parkinson's disease cohort in mind, in which age- and disease-related atrophy and ventricular enlargement could cause a default crop to truncate thalamic tissue. The same variant, container, and T1 image used for cortical reconstruction were applied to all participants. Left and right segmentations (thomasfull.nii.gz and thomasrfull.nii.gz) were retained for parcellation.
+
+Verify before putting this in a paper:
+
+What thomas_csh_big actually does. I believe it uses a larger crop meant for brains with enlarged ventricles, but confirm that in the THOMAS documentation and cite it.
+The "approximately twice" figure. It comes from your earlier C100 comparison. Pull the actual voxel counts so you can report numbers instead of "approximately."
+The THOMAS version inside thomasmerged.sif.
+Citations: the original THOMAS paper and the HIPS-THOMAS paper. Find these yourself rather than taking references from me.
+The n=1 pilot. A reviewer may ask about it. A short check of AV voxel counts with both variants on a few more subjects, ideally including PD, would make the choice much stronger.

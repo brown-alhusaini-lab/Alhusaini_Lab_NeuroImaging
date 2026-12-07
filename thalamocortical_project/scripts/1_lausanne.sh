@@ -13,9 +13,9 @@
 
 #--
 #Set up FREESURFER PATHS (can remove if set up in terminal)
-module load freesurfer/8.0.0-7ye6
+module load freesurfer/7.3.2-lv6a
 source $FREESURFER_HOME/SetUpFreeSurfer.sh
-
+set -e
 
 #alias ll='ls -lasG'
 
@@ -28,8 +28,7 @@ cd $BASEDIR
 
 echo "set up complete"
 
-export SUBJECTS_DIR=$BASEDIR/procsubj
-cp -r $BASEDIR/fsaverage/* $SUBJECTS_DIR/fsaverage/
+export SUBJECTS_DIR=$BASEDIR/thalamo_project/fs_enigma_7_3_2_subjects
 
 ##ƒor every file path stored in subjid.txt
 subjid=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" ~/subjid.txt)
@@ -54,7 +53,6 @@ for i in "${arr[@]}";do
   --sval-annot $ATLAS \
   --tval $SUBJECTS_DIR/$subjid/label/rh.$ATLAS.annot
 
-        cp $SUBJECTS_DIR/$subjid/surf/rh.pial.T1 $SUBJECTS_DIR/$subjid/surf/rh.pial
 #mris_anatomical_stats -a $datadir/$subjid/label/rh.$ATLAS.annot -f $datadir/$subjid/stats/rh.$ATLAS.stats $subjid rh &
 
 	# resamples left hemi-sphere CorticalSurface
@@ -65,7 +63,6 @@ for i in "${arr[@]}";do
   --sval-annot $ATLAS \
   --tval $SUBJECTS_DIR/$subjid/label/lh.$ATLAS.annot
 
-        cp $SUBJECTS_DIR/$subjid/surf/lh.pial.T1 $SUBJECTS_DIR/$subjid/surf/lh.pial
 #mris_anatomical_stats -a $datadir/$subjid/label/lh.$ATLAS.annot -f $datadir/$subjid/stats/lh.$ATLAS.stats $subjid lh &
         
         
