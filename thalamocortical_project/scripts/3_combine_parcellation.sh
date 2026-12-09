@@ -10,8 +10,9 @@ BASEDIR=/oscar/data/salhusai/DIPARK
 LABELS=$BASEDIR/thalamo_project/labels
 
 
-module load freesurfer/8.0.0-7ye6
+module load freesurfer/7.3.2-lv6a
 source $FREESURFER_HOME/SetUpFreeSurfer.sh
+set -e
 module load fsl/6.0.7.19s-jqc4
 module load mrtrix3/3.0.6-ylq2
 
@@ -22,7 +23,7 @@ subjid=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" ~/subjid.txt)
 echo "Processing $subjid"
 
 thomas_atlas=$BASEDIR/thalamo_project/subjects/$subjid/thomas
-parc_base=$BASEDIR/procsubj/$subjid/mri
+parc_base=$BASEDIR/thalamo_project/fs_enigma_7_3_2_subjects/$subjid/mri
 lausanne_atlas=$BASEDIR/thalamo_project/subjects/$subjid/lausanne
 
 for scale in 1 2 3; do
