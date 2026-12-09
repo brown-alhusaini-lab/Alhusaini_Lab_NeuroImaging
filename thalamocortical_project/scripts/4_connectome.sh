@@ -12,7 +12,7 @@ SESSION=ses-01
 module load mrtrix3/3.0.6-ylq2
 module load fsl/6.0.7.19s-jqc4
 module load anaconda3
-
+set -e
 subjid=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" ~/subjid.txt)
 
 echo "Processing $subjid"
